@@ -66,6 +66,7 @@ beforeEach(async () => {
 afterEach(() => {
 	client.close();
 	vi.restoreAllMocks();
+	vi.useRealTimers();
 });
 
 describe('eligibilityCounts', () => {
@@ -155,6 +156,10 @@ describe('mentor status', () => {
 
 describe('blocking', () => {
 	it('revokes an active mentor and cancels their walks', async () => {
+		// Blocking stamps the revoke with the system clock, which must agree
+		// with NOW for the walk to count as upcoming.
+		vi.useFakeTimers({ toFake: ['Date'] });
+		vi.setSystemTime(NOW);
 		await agreeToGuidelines(db, MENTOR, URL_A, NOW);
 		await createWalk(db, MENTOR, fields({ startsAt: at(24 * 30) }), NOW);
 		await blockFromTurfCheckout(

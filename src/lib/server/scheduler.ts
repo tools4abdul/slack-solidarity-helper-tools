@@ -4,8 +4,10 @@
 // a suggestion: from 2026-09-20 to 09-25 the VAN catalog sync, asked for 37
 // times a day, ran 5 to 7 times, with gaps of up to 6h23m. A gap that long misses
 // the expiry warning, which only reaches a volunteer if a run lands inside the
-// lead window an admin set before their claim lapses. The machine Fly keeps running
-// (`min_machines_running = 1`) keeps better time than that.
+// lead window an admin set before their claim lapses. A running machine keeps
+// better time than that. Fly stops the machine when traffic goes idle
+// (`min_machines_running = 0`), and this clock stops with it, so while the
+// machine is down the GitHub workflows are what wake it and run the jobs.
 //
 // Each job calls its existing /api/internal endpoint on this machine, exactly
 // as the workflows do over the internet, so the endpoint stays the one place
